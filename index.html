@@ -316,6 +316,7 @@ html:not([data-mode="film"]) .gap{display:flex;gap:1em;align-items:baseline;flex
   [data-mode="film"] .side-fig{top:auto;bottom:62px;transform:none;width:min(46vw,28vh);right:16px}
   [data-mode="film"] .side-fig.backdrop-m{opacity:.28}
   [data-mode="film"] .side-fig .fig-cap{display:none}
+  [data-mode="film"] #work .side-fig{opacity:0!important}
 }
 
 /* the dancers */
@@ -967,7 +968,7 @@ html:not([data-mode="film"]) .next{box-shadow:none}
       let op=0,leave=0;if(dr.top<vh&&dr.bottom>0){op=1;if(dr.bottom<vh)leave=1-dr.bottom/vh}else if(wr.bottom>0&&wr.top<vh)op=gIn;
       const wkF=document.getElementById('work-fig').parentElement;
       if(leave>0){dancersSvg.style.transform='';
-        op=1-sm(clamp((leave-.1)/.3));wkF.style.opacity=sm(clamp((leave-.25)/.4)).toFixed(3)}
+        op=1-sm(clamp((leave-.1)/.3));wkF.style.opacity=(sm(clamp((leave-.25)/.4))*(matchMedia('(max-width:900px)').matches?.28:1)).toFixed(3)}
       else{dancersSvg.style.transform='';wkF.style.opacity=''}
       dancerCalm=leave;
       dancersSvg.style.opacity=op.toFixed(3);
